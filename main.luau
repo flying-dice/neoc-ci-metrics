@@ -27,7 +27,10 @@ local function report(path)
     return v
 end
 local env=process.env
-local function required(k) return assert(env[k],"Missing "..k) end
+local function required(k)
+    local value=assert(env[k],"Missing "..k)
+    return value
+end
 local function number(k)
     local n=tonumber(required(k))
     assert(n and n>=1 and n%1==0,"Invalid "..k)
