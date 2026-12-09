@@ -1,0 +1,99 @@
+[
+  {
+    "attempt": 1,
+    "commit": "65e7047f582bb3fb547aae0b14b43f75557d0683",
+    "date": "2026-12-09T01:08:00Z",
+    "jobs": {
+      "kit (linux/amd64)": "failure",
+      "kit (linux/arm64)": "failure",
+      "one NeoC version": "success",
+      "spec (aarch64-apple-darwin)": "success",
+      "spec (x86_64-apple-darwin)": "failure"
+    },
+    "platforms": {
+      "amd64": {
+        "coverage": {
+          "features": {
+            "covered": 166,
+            "total": 176
+          },
+          "units": {
+            "covered": 176,
+            "total": 176
+          }
+        },
+        "timings": {
+          "get_large": 1077.8,
+          "get_redirect": 260.6,
+          "get_small": 62,
+          "post_echo": 93.5
+        }
+      },
+      "arm64": {
+        "coverage": {
+          "features": {
+            "covered": 166,
+            "total": 176
+          },
+          "units": {
+            "covered": 176,
+            "total": 176
+          }
+        },
+        "timings": {
+          "get_large": 893.6,
+          "get_redirect": 655.6,
+          "get_small": 230.9,
+          "post_echo": 291.7
+        }
+      }
+    },
+    "run_id": 48202162706,
+    "run_number": 3,
+    "runtime": "0.3.0",
+    "status": "failure"
+  },
+  {
+    "attempt": 1,
+    "commit": "0123456789abcdef0123456789abcdef01234567",
+    "date": "2026-12-09T02:00:00Z",
+    "jobs": {
+      "kit (linux/amd64)": "success",
+      "kit (linux/arm64)": "failure",
+      "one NeoC version": "success",
+      "spec (aarch64-apple-darwin)": "success"
+    },
+    "platforms": {
+      "amd64": {
+        "coverage": {
+          "features": {
+            "covered": 166,
+            "total": 176
+          },
+          "units": {
+            "covered": 176,
+            "total": 176
+          }
+        },
+        "fingerprint": "workload-a",
+        "timings": {
+          "get_large": 1075,
+          "get_small": 0.07
+        }
+      },
+      "arm64": {
+        "coverage": {
+          "features": {
+            "covered": 9,
+            "total": 9
+          }
+        },
+        "timings": {}
+      }
+    },
+    "run_id": 48202162999,
+    "run_number": 4,
+    "runtime": "0.3.0",
+    "status": "success"
+  }
+]

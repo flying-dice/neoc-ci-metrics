@@ -24,8 +24,11 @@ jobs:
           mv neoc-x86_64-unknown-linux-gnu neoc
           chmod +x neoc
           echo "$PWD" >> "$GITHUB_PATH"
-      - run: neoc run tests/run.luau
-      - name: Generate dashboard with missing reports
+      - name: Unit tests
+        run: neoc run tests/run.luau
+      - name: Entry-point tests (JSON data only)
+        run: neoc run tests/entrypoint.luau
+      - name: Collect with missing reports
         env:
           METRICS_DATE: '2026-12-09T00:00:00Z'
           METRICS_RUNTIME: '0.3.0'
@@ -35,10 +38,10 @@ jobs:
           export METRICS_OUTPUT="$RUNNER_TEMP/output"
           mkdir -p "$METRICS_REPORTS" "$METRICS_OUTPUT"
           neoc run main.luau
-          test -s "$METRICS_OUTPUT/dashboard.light.svg"
-          test -s "$METRICS_OUTPUT/dashboard.dark.svg"
-          grep -q Unavailable "$METRICS_OUTPUT/dashboard.light.svg"
-      - name: Generate and re-render measured reports
+          jq -e '.status == "failure" and (.platforms.amd64.coverage | length) == 0 and (.platforms.amd64.timings | length) == 0' "$METRICS_OUTPUT/latest.json"
+          jq -e 'length == 1' "$METRICS_OUTPUT/history.json"
+          test "$(ls "$METRICS_OUTPUT" | sort | tr '\n' ' ')" = 'history.json latest.json '
+      - name: Collect measured reports
         env:
           METRICS_DATE: '2026-12-09T00:00:00Z'
           METRICS_RUNTIME: '0.3.0'
@@ -53,8 +56,6 @@ jobs:
           printf '%s\n' 'unit coverage: 70/79 lines of src/ ran' > "$dir/coverage-units.txt"
           printf '%s\n' '{"operations":{"decode":{"neoc":{"times":[0.00002,0.00004]}}}}' > "$dir/bench.json"
           neoc run main.luau
-          jq -e '.platforms.amd64.coverage.features.covered == 79 and .platforms.amd64.coverage.units.covered == 70 and (.platforms.amd64.timings.decode > 29.999 and .platforms.amd64.timings.decode < 30.001)' "$METRICS_OUTPUT/latest.json"
+          jq -e '.platforms.amd64.coverage.features.covered == 79 and .platforms.amd64.coverage.units.covered == 70 and .platforms.amd64.fingerprint == "same" and (.platforms.amd64.timings.decode > 29.999 and .platforms.amd64.timings.decode < 30.001)' "$METRICS_OUTPUT/latest.json"
           jq -e 'length == 1' "$METRICS_OUTPUT/history.json"
-          grep -q 'decode' "$METRICS_OUTPUT/dashboard.light.svg"
-      - name: Render real Hyper failure fixture
-        run: neoc run tests/hyper-preview.luau
+          test "$(ls "$METRICS_OUTPUT" | sort | tr '\n' ' ')" = 'history.json latest.json '

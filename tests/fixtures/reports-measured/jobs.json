@@ -1,0 +1,9 @@
+[
+  {"name": "ci / one NeoC version", "conclusion": "success"},
+  {"name": "ci / kit (linux/amd64)", "conclusion": "success"},
+  {"name": "ci / kit (linux/arm64)", "conclusion": "failure"},
+  {"name": "ci / publish metrics", "conclusion": "success"},
+  {"name": "spec (aarch64-apple-darwin)", "conclusion": "success"},
+  {"conclusion": "success"},
+  "not a job"
+]

@@ -1,0 +1,20 @@
+{
+  "attempt": 1,
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "date": "2026-12-09T02:00:00Z",
+  "jobs": {},
+  "platforms": {
+    "amd64": {
+      "coverage": {},
+      "timings": {}
+    },
+    "arm64": {
+      "coverage": {},
+      "timings": {}
+    }
+  },
+  "run_id": 48202162999,
+  "run_number": 4,
+  "runtime": "0.3.0",
+  "status": "failure"
+}

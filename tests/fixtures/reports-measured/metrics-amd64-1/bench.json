@@ -1,0 +1,1 @@
+{"operations":{"get_small":{"neoc":{"times":[0.0000003,0.000000062,0.00000007]}},"get_large":{"neoc":{"times":[0.0011,0.0010,0.0012,0.00105]}},"unmeasured":{"neoc":{"error":"not measured"}},"bad_sample":{"neoc":{"times":[0.001,-1]}}}}
