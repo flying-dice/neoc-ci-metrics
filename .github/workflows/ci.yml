@@ -56,3 +56,5 @@ jobs:
           jq -e '.platforms.amd64.coverage.features.covered == 79 and .platforms.amd64.coverage.units.covered == 70 and (.platforms.amd64.timings.decode > 29.999 and .platforms.amd64.timings.decode < 30.001)' "$METRICS_OUTPUT/latest.json"
           jq -e 'length == 1' "$METRICS_OUTPUT/history.json"
           grep -q 'decode' "$METRICS_OUTPUT/dashboard.light.svg"
+      - name: Render real Hyper failure fixture
+        run: neoc run tests/hyper-preview.luau
