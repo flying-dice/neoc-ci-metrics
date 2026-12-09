@@ -1,0 +1,40 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install NeoC
+        run: |
+          base=https://github.com/flying-dice/neoc/releases/download/v0.3.0
+          mkdir -p "$RUNNER_TEMP/neoc"
+          cd "$RUNNER_TEMP/neoc"
+          curl --retry 3 -fsSLO "$base/neoc-x86_64-unknown-linux-gnu"
+          curl --retry 3 -fsSLO "$base/SHA256SUMS"
+          grep ' neoc-x86_64-unknown-linux-gnu$' SHA256SUMS | sha256sum -c -
+          mv neoc-x86_64-unknown-linux-gnu neoc
+          chmod +x neoc
+          echo "$PWD" >> "$GITHUB_PATH"
+      - run: neoc run tests/run.luau
+      - name: Generate dashboard with missing reports
+        env:
+          METRICS_DATE: '2026-12-09T00:00:00Z'
+          METRICS_RUNTIME: '0.3.0'
+          METRICS_STATUS: failure
+        run: |
+          export METRICS_REPORTS="$RUNNER_TEMP/reports"
+          export METRICS_OUTPUT="$RUNNER_TEMP/output"
+          mkdir -p "$METRICS_REPORTS" "$METRICS_OUTPUT"
+          neoc run main.luau
+          test -s "$METRICS_OUTPUT/dashboard.light.svg"
+          test -s "$METRICS_OUTPUT/dashboard.dark.svg"
+          grep -q Unavailable "$METRICS_OUTPUT/dashboard.light.svg"
