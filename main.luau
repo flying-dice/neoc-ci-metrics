@@ -37,7 +37,7 @@ local root,output=required("METRICS_REPORTS"),required("METRICS_OUTPUT")
 local record={run_id=number("GITHUB_RUN_ID"),run_number=number("GITHUB_RUN_NUMBER"),attempt=number("GITHUB_RUN_ATTEMPT"),commit=required("GITHUB_SHA"),date=required("METRICS_DATE"),runtime=required("METRICS_RUNTIME"),status=required("METRICS_STATUS"),jobs=json.object({}),platforms=json.object({})}
 local jobs=report(root.."/jobs.json") or {}
 for _,job in ipairs(jobs) do
-    if type(job.name)=="string" and type(job.conclusion)=="string" and not job.name:find("publish metrics",1,true) then
+    if type(job)=="table" and type(job.name)=="string" and type(job.conclusion)=="string" and not job.name:find("publish metrics",1,true) then
         local name=job.name:gsub("^ci / ","")
         record.jobs[name]=job.conclusion
     end
@@ -48,7 +48,7 @@ for _,arch in {"amd64","arm64"} do
     local coverage=json.object({})
     coverage.features=Collect.coverage(read(dir.."/coverage-features.txt"))
     coverage.units=Collect.coverage(read(dir.."/coverage-units.txt"))
-    record.platforms[arch]={coverage=coverage,timings=json.object(Collect.benchmarks(report(dir.."/bench.json"))),fingerprint=meta and type(meta.fingerprint)=="string" and meta.fingerprint or nil}
+    record.platforms[arch]={coverage=coverage,timings=json.object(Collect.benchmarks(report(dir.."/bench.json"))),fingerprint=type(meta)=="table" and type(meta.fingerprint)=="string" and meta.fingerprint or nil}
 end
 local old=parse(output.."/history.json") or {}
 assert(type(old)=="table","Invalid history")

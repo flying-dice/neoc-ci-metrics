@@ -1,0 +1,3 @@
+{
+  "allow": ["@lute/fs", "@lute/process"]
+}
